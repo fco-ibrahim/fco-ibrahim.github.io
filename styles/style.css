@@ -1,0 +1,12 @@
+:root {
+  --color-background: #000000; 
+  --color-text: #034435; 
+  --color-accent: #00CC66;
+}
+
+[theme="pink"] { 
+  --color-background: #DFB2F4;
+  --color-text: #463546;
+  --color-accent: #F06EFC;
+}
+
