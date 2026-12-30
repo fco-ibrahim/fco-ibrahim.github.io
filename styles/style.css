@@ -1,12 +1,126 @@
+
+/* Paletas de colores */
 :root {
-  --color-background: #000000; 
-  --color-text: #034435; 
-  --color-accent: #00CC66;
+  --color-fondo: #000000; 
+  --color-texto: #00ff38; 
+  --color-alt: #008f11; 
+  --color-acento: #ffffff;
 }
 
 [theme="pink"] { 
-  --color-background: #DFB2F4;
-  --color-text: #463546;
-  --color-accent: #F06EFC;
+  --color-fondo: #DFB2F4;
+  --color-texto: #463546;
+  --color-acento: #F06EFC;
+}
+
+
+/* Estilo del HTML en general */
+
+html {
+    background-color: var(--color-fondo);
+    font-family: "Courier New", "Courier", monospace;
+}
+
+/* Estilo de header */
+
+header {
+    padding-left: 0.8rem;
+}
+
+.titulo {
+  font-family: "Terminus (TTF)","Courier New", "Courier", monospace;
+  color: var(--color-texto);
+  font-size: 3em;
+  text-shadow: 0px 0px 5px var(--color-texto);
+}
+
+.blink{
+  opacity: 0;
+}
+
+@keyframes blink {
+  0% {opacity: 0;}
+  50% {opacity: 0;}
+  100% {opacity: 1;}
+}
+
+header a:visited {
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+header a:link {
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+header a:hover {
+  color: var(--color-texto);
+  text-shadow: 0px 0px 10px var(--color-texto);
+  .blink {
+  animation: blink 1000ms infinite;
+ }
+}
+
+/* Estilo de menú de navegación */
+nav {
+    margin-top: -2em;
+    margin-left: -0.55em;
+}
+
+nav ul {
+  font-family: "Terminus (TTF)","Courier New", "Courier", monospace;
+  display: flex;
+  list-style: none;
+  font-size: 1.5em;
+}
+
+nav li {
+  padding: 0.5em;
+  border: 2px solid rebeccapurple;
+}
+
+nav a:visited {
+  color: var(--color-texto);
+}
+
+nav a:link {
+  color: var(--color-texto);
+}
+
+@keyframes blink-nav {
+  100% {
+  color: var(--color-texto);
+  }
+  0% {
+  text-decoration: none;
+  color: var(--color-fondo);
+  background-color: var(--color-texto);
+  }
+}
+
+nav a:hover {
+  animation: blink-nav 2000ms infinite;
+  animation-timing-function: steps(2, jump-none);
+} 
+
+/* Estilo de cuerpo */
+
+
+body {
+  color: var(--color-texto);
+}
+
+main a:link {
+  color: var(--color-alt);
+}
+
+main a:visited {
+  color: var(--color-alt);
+}
+
+main a:hover {
+  color: var(--color-acento);
+  text-decoration: none;
 }
 
