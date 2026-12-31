@@ -1,40 +1,67 @@
-
 /* Paletas de colores */
 :root {
+  font-size: 16px;
+}
+
+:root,
+[data-selected-theme="arch-btw"] { 
   --color-fondo: #000000; 
-  --color-texto: #00ff38; 
-  --color-alt: #008f11; 
+  --color-principal: #00ffed; 
+  --color-alterno: #00aded; 
   --color-acento: #ffffff;
 }
 
-[theme="pink"] { 
-  --color-fondo: #DFB2F4;
-  --color-texto: #463546;
-  --color-acento: #F06EFC;
+[data-selected-theme="matrix"] { 
+  --color-fondo: #000000; 
+  --color-principal: #00ff38; 
+  --color-alterno: #008f11; 
+  --color-acento: #ffffff;
 }
 
+[data-selected-theme="VT320"] { 
+  --color-fondo: #000000; 
+  --color-principal: #f19f3c; 
+  --color-alterno: #d16c00; 
+  --color-acento: #ffffff;
+}
 
 /* Estilo del HTML en general */
-
 html {
     background-color: var(--color-fondo);
-    font-family: "Courier New", "Courier", monospace;
+    font-family: "Courier New","Courier", monospace;
+/*    font-family: "JetBrains Mono","Courier New","Courier", monospace; */
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
 }
 
 /* Estilo de header */
-
+/*
 header {
-    padding-left: 0.8rem;
+  background-color: blue;
+  border: 2px solid rebeccapurple;
+}
+*/
+.titulo {
+  font-family: "Terminus (TTF)","Courier New","Courier", monospace;
+  font-size: 55px;
+  color: var(--color-principal);
+  text-shadow: 0px 0px 5px var(--color-principal);
+  margin: 1.2rem 0 0.8rem 0;
+  padding-left: 1.5rem;
 }
 
-.titulo {
-  font-family: "Terminus (TTF)","Courier New", "Courier", monospace;
-  color: var(--color-texto);
-  font-size: 3em;
-  text-shadow: 0px 0px 5px var(--color-texto);
+.titulo::first-letter{
+  font-size: 0.8em;
+  padding-right: 0.4em;
 }
 
 .blink{
+  padding-left: 0.3em;
   opacity: 0;
 }
 
@@ -44,48 +71,90 @@ header {
   100% {opacity: 1;}
 }
 
-header a:visited {
-  color: var(--color-texto);
-  text-decoration: none;
-}
-
-header a:link {
-  color: var(--color-texto);
+header a:visited, header a:link {
+  color: var(--color-principal);
   text-decoration: none;
 }
 
 header a:hover {
-  color: var(--color-texto);
-  text-shadow: 0px 0px 10px var(--color-texto);
+  color: var(--color-principal);
+  text-shadow: 0px 0px 10px var(--color-principal);
   .blink {
   animation: blink 1000ms infinite;
  }
 }
 
 /* Estilo de menú de navegación */
-nav {
-    margin-top: -2em;
-    margin-left: -0.55em;
+.barra-nav {
+  font-family: "Terminus (TTF)","Courier New", "Courier", monospace;
+  font-size: 1.5rem;
+  text-shadow: 0px 0px 3px var(--color-principal);
+/*  border-width: 1px;
+  border: 1px solid white; */
 }
 
-nav ul {
-  font-family: "Terminus (TTF)","Courier New", "Courier", monospace;
+.barra-nav ol {
   display: flex;
   list-style: none;
-  font-size: 1.5em;
+  margin: 0 0 0 2.6rem;
+  padding: 0;
 }
 
-nav li {
-  padding: 0.5em;
-  border: 2px solid rebeccapurple;
+.barra-nav ol li a {
+  margin: 0 1rem 0 1rem;
+  padding: 0 0.4rem 0 0.4rem;
 }
 
-nav a:visited {
-  color: var(--color-texto);
+.barra-nav li a:visited, .barra-nav li a:link {
+  color: var(--color-principal);
 }
 
-nav a:link {
-  color: var(--color-texto);
+.barra-nav ol li a:hover {
+  text-decoration: none;
+  color: var(--color-fondo);
+  text-shadow: 0 0 1px var(--color-fondo);
+  background-color: var(--color-principal);
+  box-shadow: 0 0 5px var(--color-principal);
+}
+
+.menu-temas {
+  position: relative;
+}
+
+.selector-temas {
+  display: none;
+  position: absolute;
+  border-width: 1px;
+  border: 1px solid var(--color-principal);
+  box-shadow: 0 0 4px var(--color-principal);
+}
+
+.selector-temas button {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-principal);
+  text-shadow: 0 0 1px var(--color-fondo);
+  background: var(--color-fondo);
+  border: none;
+}
+
+.selector-temas button[aria-pressed="true"] {
+  color: var(--color-fondo);
+  background-color: var(--color-principal);
+  box-shadow: 0 0 4px var(--color-principal);
+}
+
+.menu-temas:hover {
+  .selector-temas {
+    display: grid;
+}
+}
+
+.cuadro-arch {
+  height: 1.1rem;
+  width: 1.1rem;
+  margin: 0.2rem;
+  background-color: #555;
 }
 
 @keyframes blink-nav {
@@ -98,17 +167,24 @@ nav a:link {
   background-color: var(--color-texto);
   }
 }
-
-nav a:hover {
+/*
+.barra-nav ol a:hover {
   animation: blink-nav 2000ms infinite;
   animation-timing-function: steps(2, jump-none);
 } 
+*/
 
 /* Estilo de cuerpo */
 
+main {
+  border-width: 1px;
+  border: 1px solid var(--color-principal);
+  margin: 1.5rem 2rem 2rem 2rem;
+  border-radius: 15px;
+}
 
 body {
-  color: var(--color-texto);
+  color: var(--color-principal);
 }
 
 main a:link {

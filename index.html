@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="es">
+<html data-selected-theme="arch-btw" lang="es">
 
   <head>
 
@@ -43,28 +43,43 @@
     <header>
         <h1 class="titulo"> 
             <a href="index.html" title="Página principal">
-            <span style=
-              "font-size: 0.8em; 
-               word-spacing: -0.5rem;">
-                &gt;
-            </span>
-            <span style=
-              "word-spacing: -0.38em">
-                MxXDBaBgkqhkiG9w0
-                <span class="blink">_</span>
-            </span>
+                &gt;MxXDBaBgkqhkiG9w0<span class="blink">_</span>
+            </a>
         </h1>
     </header>
 
-    <nav>
-      <ul>
-          <li><a href="#">Portafolio</a></li>
+    <nav class="barra-nav">
+      <ol>
+          <li><a href="#">Proyectos</a></li>
           <li><a href="#">Biografía</a></li>
           <li><a href="#">Blog</a></li>
           <li><a href="#">Contacto</a></li>
           <li><a href="#">Moko</a></li>
-          <li><a href="#">Engrane</a></li>
-      </ul>    
+          <li class="menu-temas"><a href="#">.config</a>
+            <div class="selector-temas">
+                  <span class="cuadro-arch"></span>
+                  <button aria-pressed="true">
+                      Arch
+                  </button>
+                  <button aria-pressed="false">
+                      <span class="cuadro-kitty"></span>
+                      Kitty
+                  </button>
+                  <button aria-pressed="false">
+                      <span class="cuadro-matrix"></span>
+                      Matrix
+                  </button>
+                  <button aria-pressed="false">
+                      <span class="cuadro-term"></span>
+                      Term
+                  </button>
+                  <button aria-pressed="false">
+                      <span class="cuadro-VT320"></span>
+                      VT320
+                  </button>
+            </div>
+          </li>
+      </ol>    
     </nav>
 
     <main>
@@ -90,7 +105,14 @@
     </main>
 
     <footer>
-      <p>Francisco Ibrahim. 2027</p>
+      <p>Programada con herramientas libres, sin IA y mucho amor por Francisco Ibrahim. 2027</p>
+      <details class="dropdown">
+  <summary>Dropdown</summary>
+                  <span class="cuadro-arch"></span>
+                  <button aria-pressed="true">
+                      Arch
+                  </button>
+</details>
     </footer>
 
   </body>
