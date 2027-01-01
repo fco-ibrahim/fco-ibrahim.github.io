@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-selected-theme="arch-btw" lang="es">
+<html lang="es">
 
   <head>
 
@@ -35,7 +35,7 @@
     <!--Referencias-->
     <link href="styles/web-font.css" rel="stylesheet" type="text/css">
     <link href="styles/style.css" rel="stylesheet" />
-    <!-- <script async src="scripts/main.js></script> -->
+    <script src="scripts/main.js" defer></script>
 
   </head>
 
@@ -55,29 +55,24 @@
           <li><a href="#">Blog</a></li>
           <li><a href="#">Contacto</a></li>
           <li><a href="#">Moko</a></li>
-          <li><details class="menu-temas">
+          <li><details class="dropdown">
               <summary>.config</summary>
-                <div class="selector-temas">
-                  <span class="cuadro-arch"></span>
-                  <button aria-pressed="true">
-                      Arch
-                  </button>
-                  <button aria-pressed="false">
-                      <span class="cuadro-kitty"></span>
-                      Kitty
-                  </button>
-                  <button aria-pressed="false">
-                      <span class="cuadro-matrix"></span>
-                      Matrix
-                  </button>
-                  <button aria-pressed="false">
-                      <span class="cuadro-term"></span>
-                      Term
-                  </button>
-                  <button aria-pressed="false">
-                      <span class="cuadro-VT320"></span>
-                      VT320
-                  </button>
+              <div class="selector-temas">
+                <button data-theme="arch" aria-pressed="true">
+                    <div class="cuadro-arch"></div>Arch
+                </button>
+                <button data-theme="kitty" aria-pressed="false">
+                    <div class="cuadro-kitty"></div>Kitty
+                </button>
+                <button data-theme="matrix" aria-pressed="false">
+                    <div class="cuadro-matrix"></div>Matrix
+                </button>
+                <button data-theme="term" aria-pressed="false">
+                    <div class="cuadro-term"></div>Term
+                </button>
+                <button data-theme="vt320" aria-pressed="false">
+                    <div class="cuadro-vt320"></div>VT320
+                </button>
                 </div>
             </details>
           </li>
@@ -115,6 +110,7 @@
                       Arch
                   </button>
 </details>
+                  <span class="cuadro-arch"></span>
     </footer>
 
   </body>
