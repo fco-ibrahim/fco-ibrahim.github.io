@@ -30,13 +30,11 @@ html {
     background-color: var(--color-fondo);
     font-family: "Courier New","Courier", monospace;
 /*    font-family: "JetBrains Mono","Courier New","Courier", monospace; */
+}
 
 * {
   padding: 0;
   margin: 0;
-  box-sizing: border-box;
-}
-
 }
 
 /* Estilo de header */
@@ -53,6 +51,7 @@ header {
   text-shadow: 0px 0px 5px var(--color-principal);
   margin: 1.2rem 0 0.8rem 0;
   padding-left: 1.5rem;
+  user-select: none;
 }
 
 .titulo::first-letter{
@@ -89,6 +88,7 @@ header a:hover {
   font-family: "Terminus (TTF)","Courier New", "Courier", monospace;
   font-size: 1.5rem;
   text-shadow: 0px 0px 3px var(--color-principal);
+  user-select: none;
 /*  border-width: 1px;
   border: 1px solid white; */
 }
@@ -97,10 +97,9 @@ header a:hover {
   display: flex;
   list-style: none;
   margin: 0 0 0 2.6rem;
-  padding: 0;
 }
 
-.barra-nav ol li a {
+.barra-nav ol li a, .barra-nav ol li details {
   margin: 0 1rem 0 1rem;
   padding: 0 0.4rem 0 0.4rem;
 }
@@ -109,7 +108,7 @@ header a:hover {
   color: var(--color-principal);
 }
 
-.barra-nav ol li a:hover {
+.barra-nav ol li a:hover, .barra-nav ol li details:hover {
   text-decoration: none;
   color: var(--color-fondo);
   text-shadow: 0 0 1px var(--color-fondo);
@@ -117,16 +116,32 @@ header a:hover {
   box-shadow: 0 0 5px var(--color-principal);
 }
 
-.menu-temas {
+/* Estilo de menú de temas desplegable */ 
+.barra-nav ol li details {
+  text-decoration: underline;
+  cursor: pointer;
   position: relative;
 }
 
+.barra-nav details>summary {
+  list-style-type: none;
+  padding:0;
+  margin:0;
+}
+
+.barra-nav details[open] {
+  text-decoration: none;
+  color: var(--color-fondo);
+  text-shadow: 0 0 1px var(--color-fondo);
+  background-color: var(--color-principal);
+  box-shadow: 0 0 5px var(--color-principal);
+}
+
 .selector-temas {
-  display: none;
   position: absolute;
-  border-width: 1px;
   border: 1px solid var(--color-principal);
   box-shadow: 0 0 4px var(--color-principal);
+  background: var(--color-fondo);
 }
 
 .selector-temas button {
@@ -134,28 +149,29 @@ header a:hover {
   font-size: inherit;
   color: var(--color-principal);
   text-shadow: 0 0 1px var(--color-fondo);
-  background: var(--color-fondo);
   border: none;
+  background: var(--color-fondo);
+  margin:0;
+  padding:0;
+  border: 1px solid red;
 }
 
 .selector-temas button[aria-pressed="true"] {
   color: var(--color-fondo);
   background-color: var(--color-principal);
   box-shadow: 0 0 4px var(--color-principal);
+  margin:0;
+  padding:0;
 }
 
-.menu-temas:hover {
-  .selector-temas {
-    display: grid;
-}
-}
-
+/*
 .cuadro-arch {
   height: 1.1rem;
   width: 1.1rem;
   margin: 0.2rem;
   background-color: #555;
 }
+*/
 
 @keyframes blink-nav {
   100% {
@@ -198,5 +214,9 @@ main a:visited {
 main a:hover {
   color: var(--color-acento);
   text-decoration: none;
+}
+
+footer details[open] {
+  background: red;
 }
 
