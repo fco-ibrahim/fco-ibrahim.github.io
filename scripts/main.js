@@ -1,5 +1,5 @@
 const pressedButtonSelector = '[data-theme][aria-pressed="true"]';
-const defaultTheme = 'matrix';
+const defaultTheme = 'arch';
 
 const applyTheme = (theme) => {
   const target = document.querySelector(`[data-theme="${theme}"]`);
